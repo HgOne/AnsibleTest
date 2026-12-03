@@ -3,3 +3,7 @@ hosts: dev
 - tasks:
     - name: ping aws dev hosts
       ping: 
+      
+    - name: Check result
+      debug:
+        var: result
