@@ -1,0 +1,5 @@
+---
+hosts: dev
+- tasks:
+    - name: ping aws dev hosts
+      ping: 
