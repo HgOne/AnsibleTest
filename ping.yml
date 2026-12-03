@@ -1,5 +1,7 @@
 ---
 - hosts: dev
-- tasks:
+  gather_facts: false
+  become: false
+  tasks:
     - name: ping aws dev hosts
       ping: 
