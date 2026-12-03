@@ -8,3 +8,6 @@
     - name: print debug facts 
       debug:
         var: ansible_facts
+    - name: Jean est tannant
+      debug:
+        msg: "Jean est tannant"
