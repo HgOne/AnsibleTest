@@ -1,13 +1,10 @@
 ---
-- hosts: dev
+- hosts: all
   gather_facts: true
   become: false
   tasks:
     - name: ping aws dev hosts
       ping: 
-    - name: print debug facts 
-      debug:
-        var: ansible_facts
     - name: Jean est tannant
       debug:
         msg: "Jean est tannant"
