@@ -1,0 +1,43 @@
+---
+- hosts: dev
+  become: true
+  vars:
+    testfile: /home/techstart/test.txt
+  tasks:
+    - name: Fetch securelog
+      fetch:
+        src: /var/log/syslog
+        dest: secure-backups
+
+    - name: copy syslog
+      copy:
+        src: test.txt
+        dest: /home/techstart/
+        owner: techstart
+        group: root
+        mode: u+rw,g+rw,o-rwx
+
+    - name: check status
+      command: ls -ltrZ "{{testfile}}"
+      register: result
+
+    - name: Check result
+      debug:
+        var: result
+    - name: Add text
+      lineinfile:
+        path: "{{testfile}}"
+        line: "Gros Jambon"
+    - name: Block
+      blockinfile:
+        path: "{{testfile}}"
+        block: |
+          Ceci est un test
+          Ligne2
+        state: present
+
+    - name: check text
+      command: cat "{{testfile}}"
+      register: result_testfile
+
+    - debug: msg="{{result_testfile.stdout}}"
